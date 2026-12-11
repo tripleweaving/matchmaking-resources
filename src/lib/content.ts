@@ -41,8 +41,9 @@ type PaperSection = CollectionEntry<"papers">["data"]["section"]
 
 /**
  * Non-draft papers, most recently added first. Pass a section to get only
- * that list; the matchmaking list is instead ordered by publication year,
- * newest first, and papers from the same year are most recently added first.
+ * that list; the matchmaking list instead puts read papers before ones still
+ * to be read, and within each group orders by publication year, newest first,
+ * then most recently added first.
  */
 export async function getPapers(
   section?: PaperSection,
@@ -56,7 +57,12 @@ export async function getPapers(
     b: CollectionEntry<"papers">,
   ) => b.data.date.getTime() - a.data.date.getTime()
   if (section === "matchmaking") {
-    return papers.sort((a, b) => b.data.year - a.data.year || byAdded(a, b))
+    return papers.sort(
+      (a, b) =>
+        Number(a.data.tbr ?? false) - Number(b.data.tbr ?? false) ||
+        b.data.year - a.data.year ||
+        byAdded(a, b),
+    )
   }
   return papers.sort(byAdded)
 }
