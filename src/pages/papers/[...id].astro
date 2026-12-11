@@ -132,8 +132,7 @@ const schema = {
     </header>
 
     {hasNotes && (
-      <section>
-        <h2 id="notes">Notes</h2>
+      <section aria-label="Notes">
         <prose-content>
           <Content />
         </prose-content>
@@ -222,12 +221,5 @@ const schema = {
         block-size: 1em;
       }
     }
-  }
-
-  section h2 {
-    margin-block-end: var(--space-s);
-    font-size: var(--step-1);
-    line-height: calc(var(--leading-offset) + 1em);
-    font-weight: var(--font-weight-medium);
   }
 </style>

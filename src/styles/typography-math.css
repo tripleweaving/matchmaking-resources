@@ -391,6 +391,7 @@ prose-content {
   }
 
   math-display {
+    font-size: 1.15em;
     display: flex;
     justify-content: safe center;
     overflow-x: auto;
